@@ -17,7 +17,7 @@ namespace KruacentExiled.Misc.Features.GamblingCoin.Effect.NegativeEffect
 
         public void Execute(Player player)
         {
-            Player enemy = Player.List.Where(p => p != player && p.Role.Team != player.Role.Team || SCPTeam.IsSCP(p.ReferenceHub)).Where(scp => scp.Role != RoleTypeId.Scp079).GetRandomValue();
+            Player enemy = Player.List.Where(p => p != player && p.Role.Team != player.Role.Team && p.Role != RoleTypeId.Spectator || SCPTeam.IsSCP(p.ReferenceHub)).Where(scp => scp.Role != RoleTypeId.Scp079).GetRandomValue();
 
             player.Teleport(enemy);
         }
