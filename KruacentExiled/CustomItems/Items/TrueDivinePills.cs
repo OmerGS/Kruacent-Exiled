@@ -148,7 +148,6 @@ namespace KruacentExiled.CustomItems.Items
             List<Player> revivedPlayer = ListPool<Player>.Pool.Get();
             foreach (Player spectator in spectators)
             {
-                bool revived = Revive(player, spectator);
                 if (!Revive(player, spectator)) return;
 
                 if (tp) spectator.Teleport(player);
