@@ -68,7 +68,7 @@ namespace KruacentExiled.Achievements
             if (!_dyingHumans.Remove(ev.Player.UserId)) return;
 
             Player killer = ev.Attacker;
-            if (killer != null || killer != ev.Player)
+            if (killer != null && killer != ev.Player)
             {
                 victimskiller[ev.Player.UserId] = killer.UserId;
             } else
