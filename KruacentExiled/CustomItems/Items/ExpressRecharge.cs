@@ -15,7 +15,7 @@ using UnityEngine;
 namespace KruacentExiled.CustomItems.Items
 {
 
-    public class ResetCooldown : KECustomItem, ILumosItem
+    public class ExpressRecharge : KECustomItem, ILumosItem
     {
 
         protected override Dictionary<string, Dictionary<string, string>> SetTranslation()
