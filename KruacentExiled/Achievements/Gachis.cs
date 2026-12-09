@@ -17,7 +17,7 @@ namespace KruacentExiled.Achievements
         public override string Description => "Die in 10s after being revived by a Defibrillator";
         public override bool IsHidden => false;
         public const float Interval = 10;
-        private readonly Dictionary<string, float> _playerRevviedAt = new Dictionary<string, float>();
+        private readonly Dictionary<string, float> _playerRevivedAt = new Dictionary<string, float>();
         public void SubscribeEvents()
         {
             Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
@@ -34,18 +34,18 @@ namespace KruacentExiled.Achievements
 
         private void OnWaitingForPlayers()
         {
-            _playerRevviedAt.Clear();
+            _playerRevivedAt.Clear();
         }
 
         private void OnRevivedByDefibrillator(RevivedByDefibrillatorArgs ev)
         {
-            _playerRevviedAt[ev.Player.UserId] = Time.time;
+            _playerRevivedAt[ev.Player.UserId] = Time.time;
 
         }
         private void OnDied(DiedEventArgs ev)
         {
-            if (!_playerRevviedAt.TryGetValue(ev.Player.UserId, out float revivedTime)) return;
-            _playerRevviedAt.Remove(ev.Player.UserId);
+            if (!_playerRevivedAt.TryGetValue(ev.Player.UserId, out float revivedTime)) return;
+            _playerRevivedAt.Remove(ev.Player.UserId);
 
             if (Time.time - revivedTime <= Interval)
             {

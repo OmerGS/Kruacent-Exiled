@@ -27,15 +27,12 @@ namespace KruacentExiled.Achievements.Old
         {
             if (Warhead.DeadmanSwitchEnabled)
             {
-                List<Player> aliveHumans = ListPool<Player>.Pool.Get();
-                aliveHumans = Player.Enumerable.Where(p => p.IsAlive && p.IsHuman).ToList();
+                List<Player> aliveHumans = Player.Enumerable.Where(p => p.IsAlive && p.IsHuman).ToList();
 
                 if (aliveHumans.Count() == 1)
                 {
                     GiveAchievement(aliveHumans.First());
                 }
-
-                ListPool<Player>.Pool.Return(aliveHumans);
             }
         }
     }

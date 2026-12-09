@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Features;
 using Exiled.Events.EventArgs.Interfaces;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using UnityEngine;
 
 namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills
@@ -18,7 +19,7 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills
         public int PlayerNumber { get; }
 
         /// <summary>
-        /// true if players spawned at consummer position, false otherwise.
+        /// true if the players spawned at the consumer position, false otherwise.
         /// </summary>
         public bool SpawnedAtPlayer { get; }
 
@@ -30,7 +31,7 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills
         /// <summary>
         /// List of Player spawned.
         /// </summary>
-        public List<Player> SpawnedPlayer { get; }
+        List<Player> SpawnedPlayer { get; }
 
         /// <summary>
         /// Serial of the item used.

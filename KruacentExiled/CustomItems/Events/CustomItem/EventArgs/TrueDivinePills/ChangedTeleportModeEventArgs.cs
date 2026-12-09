@@ -11,7 +11,7 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills
         public Player Player { get; }
 
         /// <summary>
-        /// true if players spawned at consummer position, false otherwise.
+        /// true if the spectators will spawn at the consumer position, false otherwise
         /// </summary>
         public bool NewMode { get; }
 

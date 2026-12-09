@@ -148,7 +148,7 @@ namespace KruacentExiled.CustomItems.Items
             List<Player> revivedPlayer = ListPool<Player>.Pool.Get();
             foreach (Player spectator in spectators)
             {
-                if (!Revive(player, spectator)) return;
+                if (!Revive(player, spectator)) continue;
 
                 if (tp) spectator.Teleport(player);
                 
@@ -158,7 +158,7 @@ namespace KruacentExiled.CustomItems.Items
 
             string msgNumberOfPlayer = GetTranslation(player, SummonedPlayer);
             KECustomItem.ItemEffectHint(player, msgNumberOfPlayer.Replace("%NumberOfPlayer%", summonedPlayerCount.ToString()));
-            OnUsedTrueDivinePills(new UsedEventArgs(player, summonedPlayerCount, tp, usedPosition, revivedPlayer, ev.Item.Serial, wasLastHuman));
+            OnUsedTrueDivinePills(new UsedEventArgs(player, summonedPlayerCount, tp, usedPosition, revivedPlayer.ToList(), ev.Item.Serial, wasLastHuman));
             ListPool<Player>.Pool.Return(revivedPlayer);
 
             foreach (Player p in Player.List)

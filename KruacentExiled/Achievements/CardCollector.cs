@@ -8,7 +8,7 @@ namespace KruacentExiled.Achievements
     public class CardCollector : Achievement, IUsingEvents
     {
         public override string Name => "Collector";
-        public override string Description => "You need to pickup all of 12 types of cards in a single game.";
+        public override string Description => "Collect all 12 types of keycard in a round.";
         public override bool IsHidden => false;
 
         private readonly Dictionary<string, HashSet<ItemType>> _pickedKeycard = new Dictionary<string, HashSet<ItemType>>();

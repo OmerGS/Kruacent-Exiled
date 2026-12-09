@@ -10,7 +10,7 @@ namespace KruacentExiled.Misc.Features.LastHuman
         /// Return the last alive human player
         /// </summary>
         /// <param name="lastHuman"></param> Null if more than 1 human is alive, contains the last player otherwise.
-        /// <returns></returns> True if one human is remaining, false oterherwise
+        /// <returns></returns> True if one human is remaining, false otherwise.
         public static bool TryGet(out Player lastHuman)
         {
             lastHuman = null;

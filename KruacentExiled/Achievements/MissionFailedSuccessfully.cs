@@ -4,6 +4,7 @@ using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using ServerAchievementFramework.API.Feature;
 using System.Collections.Generic;
+using UnityEngine.Pool;
 
 namespace KruacentExiled.Achievements
 {
@@ -14,11 +15,14 @@ namespace KruacentExiled.Achievements
         public override bool IsHidden => true;
 
 
-        private Dictionary<string, string> victimskiller = new Dictionary<string, string>();
-        private HashSet<string> _dyingHumans = new HashSet<string>();
+        private Dictionary<string, string> victimskiller;
+        private HashSet<string> _dyingHumans;
 
         public void SubscribeEvents()
         {
+            victimskiller = DictionaryPool<string, string>.Get();
+            _dyingHumans = HashSetPool<string>.Get();
+
             Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
             Exiled.Events.Handlers.Player.Dying += OnDying;
             Exiled.Events.Handlers.Player.Died += OnDied;
@@ -29,6 +33,9 @@ namespace KruacentExiled.Achievements
             Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
             Exiled.Events.Handlers.Player.Dying -= OnDying;
             Exiled.Events.Handlers.Player.Died -= OnDied;
+
+            DictionaryPool<string, string>.Release(victimskiller);
+            HashSetPool<string>.Release(_dyingHumans);
         }
 
         private void OnWaitingForPlayers()
