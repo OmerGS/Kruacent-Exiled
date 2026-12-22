@@ -90,6 +90,7 @@ namespace KruacentExiled.Misc.Features.DisplayPluginVersion
         public void Dispose()
         {
             serverInformation.Canva.Destroy();
+            serverInformation = null;
         }
     }
 }

@@ -23,12 +23,14 @@ namespace KruacentExiled.Misc.Features.DisplayPluginVersion
         {
             Exiled.Events.Handlers.Server.RoundStarted -= OnRoundStarted;
             Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
+            RemoveDisplay();
 
             base.UnsubscribeEvents();
         }
 
         private void OnWaitingForPlayers()
         {
+            RemoveDisplay();
             display.CreateCanva();
             display.SetVersion(KruacentExiled.MainPlugin.Instance.Version.ToString());
             display.SetDebug(KruacentExiled.MainPlugin.Instance.Config.Debug);
@@ -66,6 +68,12 @@ namespace KruacentExiled.Misc.Features.DisplayPluginVersion
 
         private void OnRoundStarted()
         {
+            RemoveDisplay();
+        }
+
+        private void RemoveDisplay()
+        {
+            Timing.KillCoroutines(timer);
             display.Dispose();
         }
     }
