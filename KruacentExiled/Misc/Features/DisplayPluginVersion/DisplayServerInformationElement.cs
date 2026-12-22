@@ -89,6 +89,8 @@ namespace KruacentExiled.Misc.Features.DisplayPluginVersion
         /// <inheritdoc />
         public void Dispose()
         {
+            if (serverInformation == null) return;
+
             serverInformation.Canva.Destroy();
             serverInformation = null;
         }
